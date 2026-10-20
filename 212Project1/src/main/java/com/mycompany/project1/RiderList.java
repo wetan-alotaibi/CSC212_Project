@@ -21,14 +21,21 @@ public class RiderList implements IRideList {
         throw new UnsupportedOperationException("Not supported yet."); 
     }
 
-    @Override
-    public Object getAllAlphabetically() {
-        throw new UnsupportedOperationException("Not supported yet."); 
+    public LinkedList <IRider> getAll () {
+        
+        LinkedList <IRider> newList = new LinkedList <IRider> () ;
+        Node <IRider> c = head ;
+        while ( c != null ) {
+            newList.insert ( c.data ) ;
+            c = c.next ;
+        }
+        
+        return newList ;
+
     }
 
     @Override
     public Object findByPickupLocation(String pickupLocation) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override
