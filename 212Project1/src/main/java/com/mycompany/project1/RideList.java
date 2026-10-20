@@ -11,6 +11,18 @@ public class RideList implements IRideList {
         size = 0 ;
     }
     
+    public LinkedList <IRide> getAllAlphabetically () {
+        
+        LinkedList <IRide> newList = new LinkedList <IRide> () ;
+        Node <IRide> c = head ;
+        while ( c != null ) {
+            newList.insert ( c.data ) ;
+            c = c.next ;
+        }
+        
+        return newList ;
+    }
+    
     public int size () {
         return size ;
     }
