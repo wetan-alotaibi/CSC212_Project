@@ -2,6 +2,14 @@
 package com.mycompany.project1;
 
 public class RiderList implements IRideList {
+    
+    private Node <IRider> head ;
+    private int size ;
+    
+    public RiderList () {
+        head = null ;
+        size = 0 ;
+    }
 
     @Override
     public boolean addRide(IRide ride) {
@@ -30,7 +38,7 @@ public class RiderList implements IRideList {
 
     @Override
     public int size() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return size ;
     }
 
     }
