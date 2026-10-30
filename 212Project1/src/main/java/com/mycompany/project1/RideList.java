@@ -188,6 +188,7 @@ public class RideList implements IRideList {
         }  
     return size ; }
     
+    // Helper method
     private boolean containsRideId(int rideId) {
       if (RideList.empty())
          return false;
