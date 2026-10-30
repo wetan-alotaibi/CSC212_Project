@@ -98,7 +98,7 @@ public class RideList implements IRideList {
         }
         
         ISharedRide sr = ( ISharedRide ) ride ;
-        LinkedList <IRider> riders = sharedRide.getParticipants () ;
+        LinkedList <IRider> riders = SharedRide.getParticipants () ;
         if ( riders.empty() )
             return false ;
         riders.findFirst () ;
