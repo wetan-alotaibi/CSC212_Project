@@ -1,4 +1,4 @@
-
+package com.mycompany.project1;
 
 public abstract class Person implements IPerson
 {

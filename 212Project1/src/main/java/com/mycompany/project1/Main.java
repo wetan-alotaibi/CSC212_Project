@@ -1,3 +1,4 @@
+package com.mycompany.project1;
 import java.util.Scanner;   
 
     public class Main {
