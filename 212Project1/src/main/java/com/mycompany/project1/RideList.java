@@ -41,7 +41,7 @@ public class RideList implements IRideList {
         
         Node <IRide> p = head ;
         while ( p.next != null ) {
-            if ( p.data.getRideId() == rideId ) {
+            if ( p.next.data.getRideId() == rideId ) {
                 p.next = p.next.next ;
                 size -- ;
                 return true ;
