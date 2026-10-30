@@ -3,114 +3,208 @@ package com.mycompany.project1;
 
 public class RideList implements IRideList {
     
-    private Node <IRide> head ;
-    private int size ;
+    private LinkedList <IRide> RideList ;
+
     
     public RideList () {
-        head = null ;
-        size = 0 ;
+       RideList = new LinkedList <IRide> () ;
     }
     
     public boolean addRide(IRide ride) {
-            Node <IRide> temp = new Node <IRide> ( ride ) ;
-            
-            if ( head == null || ride.compareTo (head.data) < 0 ) {
-                temp.next = head ;
-                head = temp ;
+      if ( ride == null )
+         return false ;
+
+      if ( containsRideId ( ride.getRideId() ) )
+         return false ;
+
+      LinkedList <IRide> sorted = new LinkedList <IRide>();
+      boolean inserted = false;
+
+      if ( ! RideList.empty() ) {
+         RideList.findFirst();
+
+         while (true) {
+            IRide current = RideList.retrieve();
+
+            if (!inserted && ride.compareTo(current) < 0) {
+               sorted.insert(ride);
+               inserted = true;
             }
-            
-            else {
-                Node <IRide> p = head ;
-                while ( p.next != null && p.next.data.compareTo(ride) <= 0 )
-                    p = p.next ;
-                temp.next = p.next ;
-                p.next = temp ;
-            }
-            size ++ ;
-            return true ;
-        }
+
+            sorted.insert(current);
+
+            if (RideList.last())
+               break;
+
+            RideList.findNext();
+         }
+      }
+
+      if (!inserted)
+         sorted.insert(ride);
+
+      RideList = sorted;
+      return true;
+   }
+
+    
     
     public boolean removeRideById (int rideId) {
-        if ( head == null )
-            return false ;
-        if ( head.data.getRideId() == rideId ) {
-            head = head.next ;
-            size -- ;
-            return true ;
-        }
         
-        Node <IRide> p = head ;
-        while ( p.next != null ) {
-            if ( p.next.data.getRideId() == rideId ) {
-                p.next = p.next.next ;
-                size -- ;
-                return true ;
-            }
-            p = p.next ;
-        }
-        return false ;      
+        if ( RideList.empty() )
+             return false ;
+         
+         else {
+             RideList.findFirst() ;
+             while ( ! RideList.last() ) {
+             if ( RideList.retrieve().getRideId() == rideId ) {
+                RideList.remove ()  ;
+                return true ;   
+             }
+            else
+                RideList.findNext(); 
+             }
+        if ( RideList.retrieve().getRideId() == rideId ) {
+            RideList.remove ()  ;
+            return true ;   
+             } 
+             
+         }
+         return false ;
     }
     
     
         public LinkedList <IRide> getAllAlphabetically () {
         
-        LinkedList <IRide> result = new LinkedList <IRide> () ;
-        Node <IRide> p = head ;
-        while ( p != null ) {
-            result.insert ( p.data ) ;
-            p = p.next ;
+        LinkedList <IRide> Rides = new LinkedList <IRide> () ;
+        
+        if ( RideList.empty () )
+            return Rides ;
+        else {
+            RideList.findFirst() ;
+            while ( true ) {
+                Rides.insert ( RideList.retrieve() ) ;
+                
+                if ( RideList.last() )
+                     break ;
+            RideList.findNext () ;
+  
+            }
         }
         
-        return result ;
+        return Rides ;
     }
         
     
     public LinkedList<IRide> findByPickupLocation(String pickupLocation) {
-        LinkedList <IRide> result = new LinkedList <IRide> () ;
+        LinkedList <IRide> Rides = new LinkedList <IRide> () ;
         
-        Node <IRide> p = head ;
-        while ( p != null ) {
-            if ( p.data.getPickupLocation().equalsIgnoreCase(pickupLocation))
-                result.insert(p.data);
-            p = p.next ;
+        if ( RideList.empty() )
+            return Rides ;
+        
+        else {
+            while ( true ) {
+                if ( RideList.retrieve().getPickupLocation().equals(pickupLocation))
+                    Rides.insert(RideList.retrieve());
+                if ( RideList.last() )
+                     break ;
+            RideList.findNext () ;
+                
+            }
         }
-        
-        return result ;
+        return Rides ;
     }
     
     public LinkedList<IRide> findByRiderName(String riderFullName) {
-        LinkedList <IRide> result = new LinkedList <IRide> () ;
+        LinkedList <IRide> Rides = new LinkedList <IRide> () ;
+
+        if ( riderFullName == null || RideList.empty() )
+           return Rides ;
         
-        Node <IRide> p = head ;
-        while ( p != null ) {
-            if ( hasRiderNamed ( p.data , riderFullName ) )
-                result.insert ( p.data ) ;
-            p = p.next ;
-        }
-        return result ;
-    }
+        RideList.findFirst();
+
+        while (true) {
+         IRide ride = RideList.retrieve();
+         boolean found = false;
+
+        if (ride instanceof IPrivateRide) {
+            IRider rider = ((IPrivateRide) ride).getRider();
+
+            if (rider.getName().equalsIgnoreCase(riderFullName))
+               found = true;
+         }
+         
+        else 
+           if (ride instanceof ISharedRide) {
+            LinkedList<IRider> participants = ((ISharedRide) ride).getParticipants();
+
+            if (!participants.empty()) {
+               participants.findFirst();
+
+               while (true) {
+                  IRider rider = participants.retrieve();
+
+                  if (rider.getName().equalsIgnoreCase(riderFullName)) {
+                     found = true;
+                     break;
+                  }
+
+                  if (participants.last())
+                      break;
+
+                  participants.findNext();
+               }
+            }
+         }
+
+        if (found)
+            Rides.insert(ride);
+
+        if (RideList.last())
+           break;
+
+        RideList.findNext();
+      }
+
+      return Rides;
+   }
+   
+   
     
-    private boolean hasRiderNamed ( IRide ride , String name ) {
-        if ( ride instanceof IPrivateRide ) {
-            IPrivateRide pr = ( IPrivateRide ) ride ;
-            return pr.getRider().getName().equals(name) ;
-        }
+    public int size() {
+        int size = 0 ;
         
-        ISharedRide sr = ( ISharedRide ) ride ;
-        LinkedList <IRider> riders = sr.getParticipants () ;
-        if ( riders.empty() )
-            return false ;
-        riders.findFirst () ;
-        while ( !riders.last()) {
-            if ( riders.retrieve().getName().equals(name))
-               return true ;
-            riders.findNext () ;
-        }
-        return riders.retrieve().getName().equals(name) ;
-    }
+        if ( RideList.empty() )
+            return size ;
+        
+        else {
+           RideList.findFirst () ;
+           while ( true ) {
+               size ++ ;
+               if ( RideList.last() )
+                   break ;
+               RideList.findNext() ;
+           }
+        }  
+    return size ; }
     
-    public int size () {
-        return size ;
-    }
+    private boolean containsRideId(int rideId) {
+      if (RideList.empty())
+         return false;
+
+      RideList.findFirst();
+
+      while (true) {
+         if (RideList.retrieve().getRideId() == rideId)
+            return true;
+
+         if (RideList.last())
+            break;
+
+         RideList.findNext();
+      }
+
+      return false;
+   }
     
 }
