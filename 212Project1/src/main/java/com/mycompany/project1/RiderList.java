@@ -20,7 +20,7 @@ public class RiderList implements IRiderList {
             return true ;
         }
         Node <IRider> p = head ;
-       while ( p.next != null && p.data.compareTo(rider) < 0 )
+       while ( p.next != null && p.next.data.compareTo(rider) < 0 )
            p = p.next ;
        
         if ( p.data.compareTo(rider) == 0 || (p.next != null && p.next.data.compareTo(rider) == 0 ))
@@ -101,7 +101,7 @@ public class RiderList implements IRiderList {
         }
         Node <IRider> p = head ;
         while ( p.next != null ) {
-            if ( p.data.getId() == riderId ) {
+            if ( p.next.data.getId() == riderId ) {
                 p.next = p.next.next ;
                 size -- ;
                 return true ;
@@ -121,7 +121,7 @@ public class RiderList implements IRiderList {
         }
         Node <IRider> p = head ;
         while ( p.next != null ) {
-            if ( p.data.getEmail().equalsIgnoreCase(email) ) {
+            if ( p.next.data.getEmail().equalsIgnoreCase(email) ) {
                 p.next = p.next.next ;
                 size -- ;
                 return true ;
@@ -139,15 +139,15 @@ public class RiderList implements IRiderList {
             head = head.next ;
             NumOfRiders ++ ;
         }
-        // is else needed????
+
         Node <IRider> p = head ;
         while ( p != null && p.next != null ) {
             if ( p.next.data.getName().equals(fullName)) {
                 p.next = p.next.next ;
                 NumOfRiders ++ ;
             }
-            //else
-                p = p.next ;
+            else {
+                p = p.next ; }
         }
         size -= NumOfRiders ;
         return NumOfRiders ;
@@ -161,15 +161,15 @@ public class RiderList implements IRiderList {
             head = head.next ;
             NumOfRiders ++ ;
         }
-        // is else needed????
+
         Node <IRider> p = head ;
         while ( p != null && p.next != null ) {
             if ( p.next.data.getHomeCity().equalsIgnoreCase(homeCity)) {
                 p.next = p.next.next ;
                 NumOfRiders ++ ;
             }
-            //else
-                p = p.next ;
+            else {
+                p = p.next ; }
         }
         size -= NumOfRiders ;
         return NumOfRiders ;
