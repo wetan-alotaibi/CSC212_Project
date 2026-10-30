@@ -3,179 +3,262 @@ package com.mycompany.project1;
 
 public class DriverList implements IDriverList {
     
-    private Node <IDriver> head ;
-    private int size ;
+    private LinkedList <IDriver> DriverList ;
     
     public DriverList () {
-        head = null ;
-        size = 0 ;
+        DriverList = new LinkedList <IDriver> () ;    
     }
     
     public boolean add( IDriver driver ) {
-            Node <IDriver> temp = new Node <IDriver> () ;
+        if ( driver == null )
+            return false ;
+        
+        if ( DriverList.empty () ) {
+            DriverList.insert(driver) ;
+            return true ;
+        }
+
+        DriverList.findFirst () ;
+        while ( true ) {
             
-            // if list is empty or 
-            if ( head == null || driver.compareTo (head.data) < 0 ) {
-                temp.next = head ;
-                head = temp ;
-                size++ ;
+            IDriver current = DriverList.retrieve() ;
+            // Duplicate ID
+            if ( current.getId() == driver.getId() )
+               return false ;
+            
+            if ( current.getId() > driver.getId() ) {
+                DriverList.update( driver );
+                DriverList.insert ( current ) ;
                 return true ;
             }
             
-            
-                Node <IDriver> p = head ;
-                while ( p.next != null && p.next.data.compareTo(driver) < 0 )
-                    p = p.next ;
-                if ( p.data.compareTo(driver) == 0 || (p.next != null && p.next.data.compareTo (driver) == 0 ))
-                    return false ;
-                
-                temp.next = p.next ;
-                p.next = temp ;
-            
-            size ++ ;
-            return true ;
+            if ( DriverList.last() )
+                break ;
+            DriverList.findNext () ;
         }
-    
-    public IDriver findById(int driverId) {
-        Node <IDriver> p = head ;
-        while ( p != null ) {
-            if ( p.data.getId() == driverId )
-                return p.data ;
-            p = p.next ;
-        }
-        return null ;
+        
+        DriverList.insert( driver ) ;
+        return true ;
     }
     
+    
+    public IDriver findById(int driverId) {
+        
+        if ( DriverList.empty() )
+             return null ;
+         
+         else {
+             DriverList.findFirst() ;
+             while ( true ) {
+             if ( DriverList.retrieve().getId() == driverId )
+                 return DriverList.retrieve() ;
+             
+             if ( DriverList.last () )
+                 break ;
+             
+             DriverList.findNext(); 
+             }    
+         }
+         return null ;
+    }
+    
+    
     public LinkedList<IDriver> findByName(String fullName) {
-        LinkedList <IDriver> result = new LinkedList <IDriver> () ;
-        Node <IDriver> p = head ; 
-        while ( p!= null ) {
-            if ( p.data.getName().equals(fullName) )
-                result.insert(p.data) ;
-            p = p.next ;
-        }
-        return result ;
+        LinkedList <IDriver> Drivers = new LinkedList <IDriver> () ;
+        
+        if ( DriverList.empty() )
+            return Drivers ;
+        
+        else {
+            DriverList.findFirst() ;
+            while ( true ) {
+                if ( DriverList.retrieve().getName().equals(fullName))
+                    Drivers.insert ( DriverList.retrieve() ) ;
+                
+                if ( DriverList.last () )
+                 break ;
+             
+             DriverList.findNext(); 
+             } 
+            }
+        return Drivers ;
     }
     
     public IDriver findByVehiclePlate (String vehiclePlate) {
-        Node <IDriver> p = head ; 
-        while ( p != null ) {
-            if ( p.data.getVehiclePlate().equals(vehiclePlate) )
-                return p.data ;
-            p = p.next ;
-        }
-        return null ; 
+        
+        if ( DriverList.empty() )
+             return null ;
+         
+         else {
+             DriverList.findFirst() ;
+             while ( true ) {
+             if ( DriverList.retrieve().getVehiclePlate().equalsIgnoreCase(vehiclePlate) )
+                 return DriverList.retrieve() ;
+             
+             if ( DriverList.last () )
+                 break ;
+             
+             DriverList.findNext(); 
+             }    
+         }
+         return null ;
     }
     
     public LinkedList<IDriver> findByVehicleType (VehicleType vehicleType) {
-        LinkedList <IDriver> result = new LinkedList <IDriver> () ;        
-        Node <IDriver> p = head ; 
-        while ( p != null ) {
-            if ( p.data.getVehicleType().equals(vehicleType) )
-                result.insert(  p.data );
-            p = p.next ;
-        }
-        return result ; 
+        LinkedList <IDriver> Drivers = new LinkedList <IDriver> () ;        
+                
+        if ( DriverList.empty() )
+            return Drivers ;
+        
+        else {
+            DriverList.findFirst() ;
+            while ( true ) {
+                if ( DriverList.retrieve().getVehicleType().equals(vehicleType))
+                    Drivers.insert ( DriverList.retrieve() ) ;
+                
+                if ( DriverList.last () )
+                 break ;
+             
+             DriverList.findNext(); 
+             } 
+            }
+        return Drivers ;
     }
  
     public LinkedList <IDriver> getAll () { 
             
-        LinkedList <IDriver> result = new LinkedList <IDriver> () ;
-        Node <IDriver> p = head ;
-        while ( p != null ) {
-            result.insert ( p.data ) ;
-            p = p.next ;
-        }
+        LinkedList <IDriver> Riders = new LinkedList <IDriver> () ;
         
-        return result ;
+        if ( DriverList.empty() )
+            return Riders ;
         
+        else {
+            DriverList.findFirst() ;
+            while ( true ) {
+                DriverList.insert( DriverList.retrieve() ) ;
+                if ( DriverList.last () )
+                 break ;
+             
+             DriverList.findNext(); 
+             } 
+         }
+        return Riders ;
     }
+    
     
     public boolean removeById ( int driverId ) {
-        if ( head == null )
-            return false ;
-        if ( head.data.getId() == driverId ) {
-            head = head.next ;
-            size -- ;
-            return true ;
-        }
         
-        Node <IDriver> p = head ;
-        while ( p != null ) {
-            if ( p.next.data.getId() == driverId ) {
-                p.next = p.next.next ;
-                size -- ;
-                return true ;
+        if ( DriverList.empty() )
+            return false ;
+        
+        else {
+            DriverList.findFirst () ;
+            while ( ! DriverList.last () ) {
+                if ( DriverList.retrieve().getId() == driverId ) {
+                    DriverList.remove() ;
+                    return true ;
+                }
+                else
+                    DriverList.findNext () ;
             }
-            p = p.next ;
+            
+            if ( DriverList.retrieve().getId() == driverId ) {
+                    DriverList.remove() ;
+                    return true ; }
         }
-        return false ;    
+        return false ;
     }
 
+
     public boolean removeByVehiclePlate(String vehiclePlate) {
-        if ( head == null )
-            return false ;
-        if ( head.data.getVehiclePlate().equals(vehiclePlate) ) {
-            head = head.next ;
-            size -- ;
-            return true ;
-        }
         
-        Node <IDriver> p = head ;
-        while ( p != null ) {
-            if ( head.data.getVehiclePlate().equals(vehiclePlate)  ) {
-                p.next = p.next.next ;
-                size -- ;
-                return true ;
+        if ( DriverList.empty() )
+            return false ;
+        
+        else {
+            DriverList.findFirst () ;
+            while ( ! DriverList.last () ) {
+                if ( DriverList.retrieve().getVehiclePlate().equals(vehiclePlate)) {
+                    DriverList.remove() ;
+                    return true ;
+                }
+                else
+                    DriverList.findNext () ;
             }
-            p = p.next ;
+            
+            if ( DriverList.retrieve().getVehiclePlate().equals(vehiclePlate)) {
+                    DriverList.remove() ;
+                    return true ; }
         }
-        return false ;    
+        return false ;
     }
+    
     
     public int removeByName(String fullName) {
-        int NumOfDrivers = 0 ;
-        if ( head != null && head.data.getName().equals(fullName) ) {
-            head = head.next ;
-            NumOfDrivers ++ ;
-        }
+        int Num = 0 ;
         
-        Node <IDriver> p = head ;
-        while ( p!= null && p.next != null ) {
-            if ( p.next.data.getName().equals(fullName) ) {
-                p.next = p.next.next ;
-                NumOfDrivers ++ ;
+        if ( DriverList.empty() )
+            return Num ;
+        
+        else {
+            DriverList.findFirst () ;
+            while ( ! DriverList.last () ) {
+                if ( DriverList.retrieve().getName().equals(fullName)) {
+                    DriverList.remove() ;
+                    Num ++ ;
+                }
+                else
+                    DriverList.findNext () ;
             }
-            p = p.next ;
+            
+            if ( DriverList.retrieve().getName().equals(fullName)) {
+                    DriverList.remove() ;
+                    Num ++ ; }
         }
-        
-        size -= NumOfDrivers ;
-        return NumOfDrivers ;
+        return Num ;
     }
     
+    
     public int removeByVehicleType(VehicleType vehicleType) {
-        int NumOfDrivers = 0 ;
-        if ( head != null && head.data.getVehicleType().equals(vehicleType) ) {
-            head = head.next ;
-            NumOfDrivers ++ ;
-        }
+       int Num = 0 ;
         
-        Node <IDriver> p = head ;
-        while ( p!= null && p.next != null ) {
-            if ( p.next.data.getVehicleType().equals(vehicleType) ) {
-                p.next = p.next.next ;
-                NumOfDrivers ++ ;
+        if ( DriverList.empty() )
+            return Num ;
+        
+        else {
+            DriverList.findFirst () ;
+            while ( ! DriverList.last () ) {
+                if ( DriverList.retrieve().getVehicleType().equals(vehicleType)) {
+                    DriverList.remove() ;
+                    Num ++ ;
+                }
+                else
+                    DriverList.findNext () ;
             }
-            p = p.next ;
+            
+            if ( DriverList.retrieve().getVehicleType().equals(vehicleType)) {
+                    DriverList.remove() ;
+                    Num ++ ; }
         }
-        
-        size -= NumOfDrivers ;
-        return NumOfDrivers ;
-    }  
+        return Num ;
+    }
    
 
     public int size () {
-        return size ;
+        int size = 0 ;
+        
+        if ( DriverList.empty() )
+            return size ;
+        
+        else {
+           DriverList.findFirst () ;
+           while ( true ) {
+               size ++ ;
+               if ( DriverList.last() )
+                   break ;
+               DriverList.findNext() ;
+           }
+        }  
+    return size ; }
     }
-}
   
