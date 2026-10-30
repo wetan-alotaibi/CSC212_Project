@@ -12,9 +12,8 @@ public class RideList implements IRideList {
     }
     
     public boolean addRide(IRide ride) {
-            Node <IRide> temp = new Node <IRide> () ;
+            Node <IRide> temp = new Node <IRide> ( ride ) ;
             
-            // if list is empty or 
             if ( head == null || ride.compareTo (head.data) < 0 ) {
                 temp.next = head ;
                 head = temp ;
@@ -22,7 +21,7 @@ public class RideList implements IRideList {
             
             else {
                 Node <IRide> p = head ;
-                while ( p!= null && p.next.data.compareTo(ride) <= 0 )
+                while ( p.next != null && p.next.data.compareTo(ride) <= 0 )
                     p = p.next ;
                 temp.next = p.next ;
                 p.next = temp ;
@@ -55,14 +54,14 @@ public class RideList implements IRideList {
     
         public LinkedList <IRide> getAllAlphabetically () {
         
-        LinkedList <IRide> newList = new LinkedList <IRide> () ;
-        Node <IRide> c = head ;
-        while ( c != null ) {
-            newList.insert ( c.data ) ;
-            c = c.next ;
+        LinkedList <IRide> result = new LinkedList <IRide> () ;
+        Node <IRide> p = head ;
+        while ( p != null ) {
+            result.insert ( p.data ) ;
+            p = p.next ;
         }
         
-        return newList ;
+        return result ;
     }
         
     
@@ -71,7 +70,7 @@ public class RideList implements IRideList {
         
         Node <IRide> p = head ;
         while ( p != null ) {
-            if ( p.data.getPickupLocation().equals(pickupLocation))
+            if ( p.data.getPickupLocation().equalsIgnoreCase(pickupLocation))
                 result.insert(p.data);
             p = p.next ;
         }
@@ -98,7 +97,7 @@ public class RideList implements IRideList {
         }
         
         ISharedRide sr = ( ISharedRide ) ride ;
-        LinkedList <IRider> riders = SharedRide.getParticipants () ;
+        LinkedList <IRider> riders = sr.getParticipants () ;
         if ( riders.empty() )
             return false ;
         riders.findFirst () ;
@@ -109,11 +108,6 @@ public class RideList implements IRideList {
         }
         return riders.retrieve().getName().equals(name) ;
     }
-  
-
- 
-    
-
     
     public int size () {
         return size ;
