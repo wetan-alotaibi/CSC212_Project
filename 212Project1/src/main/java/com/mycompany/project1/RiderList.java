@@ -3,130 +3,190 @@ package com.mycompany.project1;
 
 public class RiderList implements IRiderList {
     
-    private Node <IRider> head ;
-    private int size ;
+    private LinkedList <IRider> RiderList ;
     
     public RiderList () {
-        head = null ;
-        size = 0 ;
+        RiderList = new LinkedList <IRider> () ;
     }
 
     public boolean add ( IRider rider ) {
-        Node <IRider> temp = new Node <IRider> ( rider ) ;
-        if ( head == null || rider.compareTo(head.data) < 0 ) {
-            temp.next = head ;
-            head = temp ;
-            size ++ ;
-            return true ;
-        }
-        Node <IRider> p = head ;
-       while ( p.next != null && p.next.data.compareTo(rider) < 0 )
-           p = p.next ;
-       
-        if ( p.data.compareTo(rider) == 0 || (p.next != null && p.next.data.compareTo(rider) == 0 ))
+        
+        if ( rider == null )
             return false ;
         
-        temp.next = p.next ;
-        p.next = temp ;
-        size ++ ;
-        return true ;
-    }
-
-    public IRider findById (int riderId) {
-        Node <IRider> p = head ;
-        while ( p!= null ) {
-            if ( p.data.getId() == riderId )
-                return p.data ;
-            p = p.next ;
+        if ( RiderList.empty () ) {
+            RiderList.insert(rider) ;
+            return true ;
         }
-        return null ;
-    }
-    
-    public LinkedList<IRider> findByName (String fullName) {
-        LinkedList <IRider> result = new LinkedList <IRider> () ;
-        Node <IRider> p = head ;
-        while ( p!= null ) {
-            if ( p.data.getName().equals(fullName))
-                result.insert (p.data) ;
-            p = p.next ;
+
+        RiderList.findFirst () ;
+        while ( true ) {
+            
+            IRider current = RiderList.retrieve() ;
+            // Duplicate ID
+            if ( current.getId() == rider.getId() )
+               return false ;
+            
+            if ( current.getId() > rider.getId() ) {
+                RiderList.update(rider);
+                RiderList.insert ( current ) ;
+                return true ;
+            }
+            
+            if ( RiderList.last() )
+                break ;
+            RiderList.findNext () ;
         }
         
-        return result ;
+        RiderList.insert( rider ) ;
+        return true ;
+    }
+    
+     public IRider findById( int riderId ) {
+         
+         if ( RiderList.empty() )
+             return null ;
+         
+         else {
+             RiderList.findFirst() ;
+             while ( true ) {
+             if ( RiderList.retrieve().getId() == riderId )
+                 return RiderList.retrieve() ;
+             
+             if ( RiderList.last () )
+                 break ;
+             
+             RiderList.findNext(); 
+             }    
+         }
+         return null ;
+    }
+     
+     
+    public LinkedList <IRider> findByName (String fullName) {
+        LinkedList <IRider> Riders = new LinkedList <IRider> () ;
+        
+        if ( RiderList.empty() )
+            return Riders ;
+        
+        else {
+            RiderList.findFirst() ;
+            while ( true ) {
+                if ( RiderList.retrieve().getName().equals(fullName))
+                    Riders.insert ( RiderList.retrieve() ) ;
+                
+                if ( RiderList.last () )
+                 break ;
+             
+             RiderList.findNext(); 
+             } 
+            }
+        return Riders ;
     }
     
     public IRider findByEmail(String email) {
-        Node <IRider> p = head ;
-        while ( p!= null ) {
-            if ( p.data.getEmail().equalsIgnoreCase(email) )
-                return p.data ;
-            p = p.next ;
-        }
-        return null ;
+                
+        if ( RiderList.empty() )
+            return null ;
+        
+        else {
+            RiderList.findFirst() ;
+            while ( true ) {
+                if ( RiderList.retrieve().getEmail().equalsIgnoreCase(email))
+                    return RiderList.retrieve() ;
+                
+                if ( RiderList.last () )
+                 break ;
+             
+             RiderList.findNext(); 
+             } 
+            return null ;
+         }
     }
     
     public LinkedList<IRider> findByHomeCity(String homeCity) {
-        LinkedList <IRider> result = new LinkedList <IRider> () ;
-        Node <IRider> p = head ;
-        while ( p!= null ) {
-            if ( p.data.getHomeCity().equals(homeCity))
-                result.insert (p.data) ;
-            p = p.next ;
-        }
         
-        return result ;
+        LinkedList <IRider> Riders = new LinkedList <IRider> () ;
+        
+        if ( RiderList.empty() )
+            return Riders ;
+        
+        else {
+            RiderList.findFirst() ;
+            while ( true ) {
+                if ( RiderList.retrieve().getHomeCity().equalsIgnoreCase(homeCity))
+                    Riders.insert( RiderList.retrieve() ) ;
+                
+                if ( RiderList.last () )
+                 break ;
+             
+             RiderList.findNext(); 
+             } 
+         }
+        return Riders ;
     }
     
     
     public LinkedList <IRider> getAll () {
         
-        LinkedList <IRider> result = new LinkedList <IRider> () ;
-        Node <IRider> p = head ;
-        while ( p != null ) {
-            result.insert ( p.data ) ;
-            p = p.next ;
-        }
+        LinkedList <IRider> Riders = new LinkedList <IRider> () ;
         
-        return result ;
-
+        if ( RiderList.empty() )
+            return Riders ;
+        
+        else {
+            RiderList.findFirst() ;
+            while ( true ) {
+                Riders.insert( RiderList.retrieve() ) ;
+                if ( RiderList.last () )
+                 break ;
+             
+             RiderList.findNext(); 
+             } 
+         }
+        return Riders ;
     }
 
-    
+
     public boolean removeById(int riderId) {
-        if ( head == null ) 
+        
+        if ( RiderList.empty() )
             return false ;
-        if ( head.data.getId() == riderId ) {
-            head = head.next ;
-            size -- ;
-            return true ;
-        }
-        Node <IRider> p = head ;
-        while ( p.next != null ) {
-            if ( p.next.data.getId() == riderId ) {
-                p.next = p.next.next ;
-                size -- ;
-                return true ;
+        
+        else {
+            RiderList.findFirst () ;
+            while ( true ) {
+                if ( RiderList.retrieve().getId() == riderId ) {
+                    RiderList.remove() ;
+                    return true ;
+                }
+                if ( RiderList.last () )
+                    break ;
+                
+                RiderList.findNext () ;
             }
-            p = p.next ;
         }
         return false ;
     }
+  
     
     public boolean removeByEmail(String email) {
-        if ( head == null ) 
+        
+        if ( RiderList.empty() )
             return false ;
-        if ( head.data.getEmail().equalsIgnoreCase(email) ) {
-            head = head.next ;
-            size -- ;
-            return true ;
-        }
-        Node <IRider> p = head ;
-        while ( p.next != null ) {
-            if ( p.next.data.getEmail().equalsIgnoreCase(email) ) {
-                p.next = p.next.next ;
-                size -- ;
-                return true ;
+        
+        else {
+            RiderList.findFirst () ;
+            while ( true ) {
+                if ( RiderList.retrieve().getEmail().equalsIgnoreCase(email)) {
+                    RiderList.remove() ;
+                    return true ;
+                }
+                if ( RiderList.last () )
+                    break ;
+                
+                RiderList.findNext () ;
             }
-            p = p.next ;
         }
         return false ;
     }
@@ -134,49 +194,73 @@ public class RiderList implements IRiderList {
     
     public int removeByName(String fullName) {
       int NumOfRiders = 0 ;
+      
+      if ( RiderList.empty() )
+          return NumOfRiders ;
+      
+      else {
+          RiderList.findFirst() ;
+          while ( ! RiderList.last() ) {
+              if ( RiderList.retrieve().getName().equals(fullName)) {
+                  RiderList.remove() ;
+                  NumOfRiders++ ;  
+              }
+              else
+                  RiderList.findNext() ;
+          }
+          
+          if ( RiderList.retrieve().equals(fullName)) {
+            RiderList.remove() ;    
+            NumOfRiders++ ;  
+          }
+      }
         
-        while ( head != null && head.data.getName().equals(fullName)) {
-            head = head.next ;
-            NumOfRiders ++ ;
-        }
-
-        Node <IRider> p = head ;
-        while ( p != null && p.next != null ) {
-            if ( p.next.data.getName().equals(fullName)) {
-                p.next = p.next.next ;
-                NumOfRiders ++ ;
-            }
-            else {
-                p = p.next ; }
-        }
-        size -= NumOfRiders ;
         return NumOfRiders ;
     } 
     
     
     public int removeByHomeCity(String homeCity) {
         int NumOfRiders = 0 ;
+      
+        if ( RiderList.empty() )
+          return NumOfRiders ;
+      
+      else {
+          RiderList.findFirst() ;
+          while ( ! RiderList.last() ) {
+              if ( RiderList.retrieve().getHomeCity().equalsIgnoreCase(homeCity)) {
+                  RiderList.remove() ;
+                  NumOfRiders++ ;  
+              }
+              else
+                  RiderList.findNext() ;
+          }
+          
+          if ( RiderList.retrieve().getHomeCity().equalsIgnoreCase(homeCity)) {
+            RiderList.remove() ;    
+            NumOfRiders++ ;  
+          }
+      }
         
-        while ( head != null && head.data.getHomeCity().equalsIgnoreCase(homeCity)) {
-            head = head.next ;
-            NumOfRiders ++ ;
-        }
-
-        Node <IRider> p = head ;
-        while ( p != null && p.next != null ) {
-            if ( p.next.data.getHomeCity().equalsIgnoreCase(homeCity)) {
-                p.next = p.next.next ;
-                NumOfRiders ++ ;
-            }
-            else {
-                p = p.next ; }
-        }
-        size -= NumOfRiders ;
         return NumOfRiders ;
-    }
+    } 
+
 
     public int size() {
-        return size ;
-    }
+        int size = 0 ;
+        
+        if ( RiderList.empty() )
+            return size ;
+        
+        else {
+           RiderList.findFirst () ;
+           while ( true ) {
+               size ++ ;
+               if ( RiderList.last() )
+                   break ;
+               RiderList.findNext() ;
+           }
+        }  
+    return size ; }
 
 }
