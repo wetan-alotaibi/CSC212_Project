@@ -131,7 +131,7 @@ public class RideList implements IRideList {
         if (ride instanceof IPrivateRide) {
             IRider rider = ((IPrivateRide) ride).getRider();
 
-            if (rider != null && rider.getName().equalsIgnoreCase(riderFullName))
+            if (rider != null && rider.getName().equals(riderFullName))
                found = true;
          }
          
