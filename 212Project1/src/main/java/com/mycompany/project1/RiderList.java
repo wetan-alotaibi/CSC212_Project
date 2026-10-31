@@ -209,7 +209,7 @@ public class RiderList implements IRiderList {
                   RiderList.findNext() ;
           }
           
-          if ( RiderList.retrieve().equals(fullName)) {
+          if ( RiderList.retrieve().getName().equals(fullName)) {
             RiderList.remove() ;    
             NumOfRiders++ ;  
           }
