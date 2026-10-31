@@ -66,7 +66,7 @@ public class DriverList implements IDriverList {
     public LinkedList<IDriver> findByName(String fullName) {
         LinkedList <IDriver> Drivers = new LinkedList <IDriver> () ;
         
-        if ( DriverList.empty() )
+        if ( fullName == null || DriverList.empty() )
             return Drivers ;
         
         else {
@@ -86,13 +86,13 @@ public class DriverList implements IDriverList {
     
     public IDriver findByVehiclePlate (String vehiclePlate) {
         
-        if ( DriverList.empty() )
+        if ( vehiclePlate == null || DriverList.empty() )
              return null ;
          
          else {
              DriverList.findFirst() ;
              while ( true ) {
-             if ( DriverList.retrieve().getVehiclePlate().equalsIgnoreCase(vehiclePlate) )
+             if ( DriverList.retrieve().getVehiclePlate().equals(vehiclePlate) )
                  return DriverList.retrieve() ;
              
              if ( DriverList.last () )
@@ -107,7 +107,7 @@ public class DriverList implements IDriverList {
     public LinkedList<IDriver> findByVehicleType (VehicleType vehicleType) {
         LinkedList <IDriver> Drivers = new LinkedList <IDriver> () ;        
                 
-        if ( DriverList.empty() )
+        if ( vehicleType == null || DriverList.empty() )
             return Drivers ;
         
         else {
@@ -135,7 +135,7 @@ public class DriverList implements IDriverList {
         else {
             DriverList.findFirst() ;
             while ( true ) {
-                DriverList.insert( DriverList.retrieve() ) ;
+                Riders.insert( DriverList.retrieve() ) ;
                 if ( DriverList.last () )
                  break ;
              
