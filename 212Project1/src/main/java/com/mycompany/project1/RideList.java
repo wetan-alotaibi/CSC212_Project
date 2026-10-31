@@ -103,6 +103,7 @@ public class RideList implements IRideList {
             return Rides ;
         
         else {
+            RideList.findFirst();
             while ( true ) {
                 if ( RideList.retrieve().getPickupLocation().equals(pickupLocation))
                     Rides.insert(RideList.retrieve());
